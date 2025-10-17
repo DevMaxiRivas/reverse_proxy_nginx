@@ -1,0 +1,18 @@
+version: '3'
+
+services:
+  # web:
+  #   image: your-web-app-image
+  #   container_name: web-app
+  #   expose:
+  #     - "80"  # Exposes the container's port, but doesn't publish it to the host
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx-proxy
+    ports:
+      - "80:80"   # Exposes NGINX on the host machine's port 80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro  # Link to NGINX configuration file
+    # depends_on:
+    #   - web
